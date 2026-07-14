@@ -6,6 +6,8 @@ import { Button } from "@/components/ui/Button";
 import { Reveal } from "@/components/motion/Reveal";
 import { PageHero } from "@/components/sections/PageHero";
 import { ServiceDetail } from "@/components/sections/ServiceDetail";
+import { ProcessTimeline } from "@/components/sections/ProcessTimeline";
+import { ConversionFunnel } from "@/components/sections/ConversionFunnel";
 import { FinalCTA } from "@/components/sections/FinalCTA";
 import { services } from "@/content/services";
 import { primaryCta } from "@/content/site";
@@ -30,6 +32,8 @@ export default function ServicesPage() {
           <div className="flex flex-wrap gap-2">
             <Link href="#creation-de-contenu" className="rounded-pill border border-titanium px-4 py-2 text-sm text-mist transition-colors hover:border-neon-cyan/60 hover:text-arctic-white">Création de contenu</Link>
             <Link href="#sites-landing-pages" className="rounded-pill border border-titanium px-4 py-2 text-sm text-mist transition-colors hover:border-neon-cyan/60 hover:text-arctic-white">Sites & landing pages</Link>
+            <Link href="#process" className="rounded-pill border border-titanium px-4 py-2 text-sm text-mist transition-colors hover:border-neon-cyan/60 hover:text-arctic-white">Notre process</Link>
+            <Link href="#tunnel-de-conversion" className="rounded-pill border border-titanium px-4 py-2 text-sm text-mist transition-colors hover:border-neon-cyan/60 hover:text-arctic-white">Tunnel de conversion</Link>
           </div>
         </div>
       </PageHero>
@@ -37,6 +41,10 @@ export default function ServicesPage() {
       {services.map((s, i) => (
         <ServiceDetail key={s.id} service={s} alt={i % 2 === 1} />
       ))}
+
+      <ProcessTimeline />
+
+      <ConversionFunnel />
 
       {/* Devis */}
       <section className="relative bg-deep-navy py-24">
