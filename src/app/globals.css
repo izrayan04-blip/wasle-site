@@ -306,6 +306,12 @@ body {
 .rec-detail-inner { display: grid; grid-template-columns: .8fr 1.4fr .9fr; gap: 26px; padding: 32px; }
 @media (max-width: 900px) { .rec-detail-inner { grid-template-columns: 1fr; } }
 
+/* Balayage vertical du cadre Méthode */
+@keyframes method-scan {
+  0% { transform: translateY(-120%); }
+  100% { transform: translateY(360%); }
+}
+
 /* Reduced motion : neutralise toutes les animations non essentielles */
 @media (prefers-reduced-motion: reduce) {
   .rec-pcard { opacity: 1 !important; transform: none !important; }

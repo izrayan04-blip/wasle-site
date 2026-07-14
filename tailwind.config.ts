@@ -62,6 +62,10 @@ const config: Config = {
           "50%": { opacity: "1" },
           "100%": { transform: "translateY(100%)", opacity: "0" },
         },
+        "twinkle": {
+          "0%,100%": { opacity: "0", transform: "translateY(0) scale(0.5)" },
+          "50%": { opacity: "1", transform: "translateY(-6px) scale(1)" },
+        },
       },
       animation: {
         "gradient-drift": "gradient-drift 26s ease-in-out infinite",
@@ -70,6 +74,7 @@ const config: Config = {
         marquee: "marquee 40s linear infinite",
         "pulse-node": "pulse-node 3s ease-in-out infinite",
         scan: "scan 6s ease-in-out infinite",
+        twinkle: "twinkle 3s ease-in-out infinite",
       },
     },
   },

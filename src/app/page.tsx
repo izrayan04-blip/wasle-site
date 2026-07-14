@@ -1,6 +1,5 @@
 import { Hero } from "@/components/sections/Hero";
 import { Positioning } from "@/components/sections/Positioning";
-import { ServicesOverview } from "@/components/sections/ServicesOverview";
 import { MethodPinned } from "@/components/sections/MethodPinned";
 import { WhyWasle } from "@/components/sections/WhyWasle";
 import { ToolsMarquee } from "@/components/sections/ToolsMarquee";
@@ -15,7 +14,6 @@ export default function HomePage() {
       <Hero />
       <ToolsMarquee />
       <Positioning />
-      <ServicesOverview />
       <MethodPinned />
       <WhyWasle />
       <ToolsGrid />
