@@ -1,9 +1,8 @@
 "use client";
 
-import Image from "next/image";
-import { motion, useReducedMotion } from "framer-motion";
-import { ArrowUpRight, ArrowRight } from "lucide-react";
-import { useRef } from "react";
+import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
+import { ArrowUpRight, ArrowRight, Maximize2, X } from "lucide-react";
+import { useRef, useState, useEffect } from "react";
 import { AuroraBackground } from "@/components/graphics/AuroraBackground";
 import { GridBackground } from "@/components/graphics/GridBackground";
 import { NodeNetwork } from "@/components/graphics/NodeNetwork";
@@ -21,6 +20,18 @@ const highlight = ["impact"];
 export function Hero() {
   const reduce = useReducedMotion();
   const visualRef = useRef<HTMLDivElement>(null);
+  const [expanded, setExpanded] = useState(false);
+
+  useEffect(() => {
+    if (!expanded) return;
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") setExpanded(false); };
+    window.addEventListener("keydown", onKey);
+    document.body.style.overflow = "hidden";
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      document.body.style.overflow = "";
+    };
+  }, [expanded]);
 
   const onMouseMove = (e: React.MouseEvent) => {
     if (reduce || !visualRef.current) return;
@@ -107,14 +118,30 @@ export function Hero() {
             <div ref={visualRef} className="transition-transform duration-300 ease-out will-change-transform">
               <TechFrame>
                 <div className={reduce ? "" : "animate-float"}>
-                  <Image
-                    src="/brand/banner.png"
-                    alt="Univers visuel WASLE : systèmes connectés et interface de contrôle"
-                    width={1200}
-                    height={460}
-                    priority
-                    className="h-auto w-full rounded-md"
-                  />
+                  <button
+                    type="button"
+                    onClick={() => setExpanded(true)}
+                    aria-label="Agrandir le film de marque WASLE"
+                    className="group relative block w-full cursor-pointer overflow-hidden rounded-md"
+                  >
+                    <video
+                      className="block h-auto w-full rounded-md"
+                      autoPlay={!reduce}
+                      muted
+                      loop
+                      playsInline
+                      preload="metadata"
+                      poster="/brand/banner.png"
+                      aria-hidden="true"
+                    >
+                      <source src="/video/wasle-brand-film.mp4" type="video/mp4" />
+                    </video>
+                    {/* repère "agrandir" */}
+                    <span className="pointer-events-none absolute inset-0 bg-midnight/0 transition-colors duration-300 group-hover:bg-midnight/20" />
+                    <span className="pointer-events-none absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-pill border border-neon-cyan/40 bg-midnight/70 px-3 py-1.5 text-xs text-arctic-white opacity-0 backdrop-blur transition-opacity duration-300 group-hover:opacity-100">
+                      <Maximize2 className="h-3.5 w-3.5 text-neon-cyan" /> Agrandir
+                    </span>
+                  </button>
                 </div>
               </TechFrame>
             </div>
@@ -130,6 +157,51 @@ export function Hero() {
           </motion.div>
         </div>
       </Container>
+
+      {/* Lightbox vidéo avec transition glitch */}
+      <AnimatePresence>
+        {expanded && (
+          <motion.div
+            className="fixed inset-0 z-[100] flex items-center justify-center bg-midnight/90 p-4 backdrop-blur-md sm:p-8"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.25 }}
+            onClick={() => setExpanded(false)}
+            role="dialog"
+            aria-modal="true"
+            aria-label="Film de marque WASLE"
+          >
+            <div
+              className={`relative w-full max-w-5xl ${reduce ? "" : "glitch-in"}`}
+              onClick={(e) => e.stopPropagation()}
+            >
+              <TechFrame>
+                <div className="relative aspect-video w-full overflow-hidden rounded-md bg-black">
+                  <video
+                    className="h-full w-full"
+                    src="/video/wasle-brand-film.mp4"
+                    autoPlay
+                    muted
+                    loop
+                    playsInline
+                    controls
+                  />
+                  {!reduce && <span aria-hidden className="glitch-scanlines pointer-events-none absolute inset-0" />}
+                </div>
+              </TechFrame>
+              <button
+                type="button"
+                onClick={() => setExpanded(false)}
+                aria-label="Fermer"
+                className="absolute -top-3 -right-3 inline-flex h-10 w-10 items-center justify-center rounded-full border border-titanium bg-midnight text-arctic-white transition-colors hover:border-neon-cyan hover:text-neon-cyan"
+              >
+                <X className="h-5 w-5" />
+              </button>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </section>
   );
 }

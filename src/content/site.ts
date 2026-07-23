@@ -4,7 +4,7 @@ export const site = {
   descriptor: "Digital Marketing Systems",
   essence: "Connected Intelligence. Measurable Impact.",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://wasle-studio.vercel.app",
-  email: process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "contact@domaine-a-definir.com",
+  email: process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "wasleinc@gmail.com",
   pitch:
     "Studio collectif de marketing digital, 100 % à distance. Nous réunissons stratégie, créativité et technologie pour construire une présence digitale claire, cohérente et professionnelle.",
 } as const;

@@ -14,8 +14,30 @@ export type Service = {
 
 export const services: Service[] = [
   {
+    id: "sites-landing-pages",
+    eyebrow: "Service phare · 01",
+    title: "Sites vitrines & landing pages",
+    intro:
+      "WASLE crée des expériences web modernes, lisibles et adaptées aux objectifs du projet.",
+    promise:
+      "Une présence digitale claire, moderne et performante pour présenter votre activité, valoriser votre offre et faciliter le passage à l'action.",
+    deliverablesLabel: "Prestations possibles",
+    offerings: [
+      "Site vitrine", "Landing page", "Page de lancement", "Page de présentation d'une offre",
+      "Portfolio", "Page d'inscription", "Formulaire de contact", "Demande de devis",
+      "Intégration mobile", "Structure UX/UI", "Webdesign", "Intégration web",
+      "SEO de base", "Connexion du nom de domaine", "Mise en ligne", "Maintenance simple",
+    ],
+    process: [
+      "Débrief stratégique", "Définition des objectifs", "Création de l'arborescence", "Wireframe",
+      "Direction artistique", "Webdesign", "Intégration", "Tests responsive", "Validation", "Mise en ligne",
+    ],
+    cta: { label: "Parlons de votre site", href: "/contact?service=site" },
+    image: "/brand/service-web.png",
+  },
+  {
     id: "creation-de-contenu",
-    eyebrow: "Service 01",
+    eyebrow: "Service 02",
     title: "Création de contenu pour les réseaux sociaux",
     intro:
       "WASLE conçoit des contenus digitaux adaptés à l'identité, au public et aux objectifs de chaque marque.",
@@ -35,27 +57,5 @@ export const services: Service[] = [
     ],
     cta: { label: "Parlons de votre contenu", href: "/contact?service=contenu" },
     image: "/brand/service-contenu.png",
-  },
-  {
-    id: "sites-landing-pages",
-    eyebrow: "Service 02",
-    title: "Sites vitrines & landing pages",
-    intro:
-      "WASLE crée des expériences web modernes, lisibles et adaptées aux objectifs du projet.",
-    promise:
-      "Une présence digitale claire, moderne et performante pour présenter votre activité, valoriser votre offre et faciliter le passage à l'action.",
-    deliverablesLabel: "Prestations possibles",
-    offerings: [
-      "Site vitrine", "Landing page", "Page de lancement", "Page de présentation d'une offre",
-      "Portfolio", "Page d'inscription", "Formulaire de contact", "Demande de devis",
-      "Intégration mobile", "Structure UX/UI", "Webdesign", "Intégration web",
-      "SEO de base", "Connexion du nom de domaine", "Mise en ligne", "Maintenance simple",
-    ],
-    process: [
-      "Débrief stratégique", "Définition des objectifs", "Création de l'arborescence", "Wireframe",
-      "Direction artistique", "Webdesign", "Intégration", "Tests responsive", "Validation", "Mise en ligne",
-    ],
-    cta: { label: "Parlons de votre site", href: "/contact?service=site" },
-    image: "/brand/service-web.png",
   },
 ];

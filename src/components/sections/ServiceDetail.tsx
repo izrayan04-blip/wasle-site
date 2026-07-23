@@ -1,4 +1,5 @@
 import Image from "next/image";
+import type { ReactNode } from "react";
 import { ArrowUpRight } from "lucide-react";
 import type { Service } from "@/content/services";
 import { Container } from "@/components/ui/Container";
@@ -7,7 +8,15 @@ import { Tag } from "@/components/ui/Badge";
 import { Reveal } from "@/components/motion/Reveal";
 import { TechFrame } from "@/components/graphics/TechFrame";
 
-export function ServiceDetail({ service, alt = false }: { service: Service; alt?: boolean }) {
+export function ServiceDetail({
+  service,
+  alt = false,
+  visual,
+}: {
+  service: Service;
+  alt?: boolean;
+  visual?: ReactNode;
+}) {
   return (
     <section id={service.id} className={`relative scroll-mt-24 py-24 ${alt ? "bg-deep-navy" : "bg-midnight"}`}>
       <Container>
@@ -21,11 +30,13 @@ export function ServiceDetail({ service, alt = false }: { service: Service; alt?
             <p className="mt-5 text-lg leading-relaxed text-mist">{service.intro}</p>
 
             <div className="mt-8">
-              <TechFrame>
-                <div className="relative aspect-[16/10] w-full">
-                  <Image src={service.image} alt={service.title} fill className="object-cover" />
-                </div>
-              </TechFrame>
+              {visual ?? (
+                <TechFrame>
+                  <div className="relative aspect-[16/10] w-full">
+                    <Image src={service.image} alt={service.title} fill className="object-cover" />
+                  </div>
+                </TechFrame>
+              )}
             </div>
 
             <blockquote className="mt-8 rounded-lg border-l-2 border-neon-cyan bg-white/[0.02] p-5 text-arctic-white">
