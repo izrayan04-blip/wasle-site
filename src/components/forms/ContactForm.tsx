@@ -1,42 +1,44 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { CheckCircle2, Send, Loader2 } from "lucide-react";
+import { CheckCircle2, Send, Loader2, AlertCircle } from "lucide-react";
 import { contactSchema, type ContactValues } from "@/lib/validation";
 import { FieldWrap, inputBase } from "@/components/ui/Field";
 import { Button } from "@/components/ui/Button";
+import { submitForm } from "@/lib/submit";
+import { site } from "@/content/site";
 
-const FORMSPREE_ID = process.env.NEXT_PUBLIC_FORMSPREE_CONTACT_ID;
+const ENDPOINT = process.env.NEXT_PUBLIC_CONTACT_ENDPOINT ?? "/api/contact.php";
 
-export function ContactForm({ defaultService }: { defaultService?: ContactValues["service"] }) {
+export function ContactForm({
+  defaultService,
+  defaultMessage,
+}: {
+  defaultService?: ContactValues["service"];
+  defaultMessage?: string;
+}) {
   const [sent, setSent] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const mountedAt = useRef(Date.now());
   const {
     register,
     handleSubmit,
     formState: { errors, isSubmitting },
   } = useForm<ContactValues>({
     resolver: zodResolver(contactSchema),
-    defaultValues: { service: defaultService },
+    defaultValues: { service: defaultService, message: defaultMessage },
   });
 
   const onSubmit = async (values: ContactValues) => {
-    // Formspree branché uniquement si l'ID est configuré (sinon : rendu visuel simulé).
-    if (FORMSPREE_ID) {
-      try {
-        await fetch(`https://formspree.io/f/${FORMSPREE_ID}`, {
-          method: "POST",
-          headers: { "Content-Type": "application/json", Accept: "application/json" },
-          body: JSON.stringify(values),
-        });
-      } catch {
-        /* silencieux : le message de confirmation reste affiché */
-      }
+    setError(null);
+    const result = await submitForm(ENDPOINT, values, mountedAt.current);
+    if (result.ok) {
+      setSent(true);
     } else {
-      await new Promise((r) => setTimeout(r, 700));
+      setError(result.message);
     }
-    setSent(true);
   };
 
   if (sent) {
@@ -75,6 +77,7 @@ export function ContactForm({ defaultService }: { defaultService?: ContactValues
             <option value="contenu">Création de contenu</option>
             <option value="site">Site vitrine</option>
             <option value="landing">Landing page</option>
+            <option value="solution">Une démo ou un projet du Store</option>
             <option value="plusieurs">Plusieurs services</option>
           </select>
         </FieldWrap>
@@ -100,6 +103,18 @@ export function ContactForm({ defaultService }: { defaultService?: ContactValues
         </span>
       </label>
       {errors.consent && <p className="mt-2 text-sm text-mission-amber">{errors.consent.message}</p>}
+
+      {error && (
+        <p className="mt-4 flex items-start gap-2 text-sm text-mission-amber">
+          <AlertCircle className="mt-0.5 h-4 w-4 flex-none" />
+          <span>
+            {error}{" "}
+            <a href={`mailto:${site.email}`} className="underline underline-offset-2">
+              {site.email}
+            </a>
+          </span>
+        </p>
+      )}
 
       <div className="mt-8">
         <Button type="submit" size="lg" disabled={isSubmitting} className="w-full sm:w-auto">

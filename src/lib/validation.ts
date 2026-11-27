@@ -5,7 +5,7 @@ export const contactSchema = z.object({
   company: z.string().optional(),
   email: z.string().email("Adresse e-mail invalide."),
   phone: z.string().optional(),
-  service: z.enum(["contenu", "site", "landing", "plusieurs"], {
+  service: z.enum(["contenu", "site", "landing", "solution", "plusieurs"], {
     errorMap: () => ({ message: "Sélectionnez un service." }),
   }),
   budget: z.string().optional(),

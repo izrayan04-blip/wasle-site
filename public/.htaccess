@@ -1,0 +1,107 @@
+# ==========================================================================
+#  WASLE — Configuration Apache (hébergement LWS mutualisé)
+#  Ce fichier doit se trouver à la racine web, à côté de index.html
+# ==========================================================================
+
+Options -Indexes
+DirectoryIndex index.html index.php
+
+<IfModule mod_rewrite.c>
+RewriteEngine On
+
+# --- 1. Canonicalisation : HTTPS + sans www -------------------------------
+# Une seule redirection 301 pour éviter les chaînes de redirection.
+RewriteCond %{HTTPS} !=on [OR]
+RewriteCond %{HTTP:X-Forwarded-Proto} =http [OR]
+RewriteCond %{HTTP_HOST} ^www\. [NC]
+RewriteRule ^ https://wasle-studio.com%{REQUEST_URI} [R=301,L]
+
+# --- 2. URLs propres ------------------------------------------------------
+# /index.html -> /
+RewriteRule ^index\.html$ / [R=301,L]
+
+# /contact.html -> /contact  (uniquement si l'URL demandée contenait .html)
+RewriteCond %{THE_REQUEST} \s/+(.+?)\.html[\s?] [NC]
+RewriteRule ^ /%1 [R=301,L]
+
+# /contact -> sert contact.html en interne (l'URL affichée reste propre)
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{DOCUMENT_ROOT}/$1.html -f
+RewriteRule ^(.+?)/?$ /$1.html [L]
+</IfModule>
+
+# --- 3. Page 404 ----------------------------------------------------------
+ErrorDocument 404 /404.html
+
+# --- 4. Protection des fichiers internes ----------------------------------
+# Les librairies PHP se protègent déjà elles-mêmes, ceci est une seconde barrière.
+<FilesMatch "^_(config|lib)\.php$">
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
+  <IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+  </IfModule>
+</FilesMatch>
+
+# Aucun accès aux fichiers de configuration ou de données.
+<FilesMatch "\.(jsonl|log|env|md|ts|tsx)$">
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
+  <IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+  </IfModule>
+</FilesMatch>
+
+# --- 5. En-têtes de sécurité ---------------------------------------------
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "geolocation=(), microphone=(), camera=(), interest-cohort=()"
+  # HSTS : à activer une fois que le HTTPS fonctionne bien (décommenter la ligne).
+  # Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"
+</IfModule>
+
+# --- 6. Compression -------------------------------------------------------
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/plain text/css text/xml
+  AddOutputFilterByType DEFLATE application/javascript application/x-javascript
+  AddOutputFilterByType DEFLATE application/json application/xml
+  AddOutputFilterByType DEFLATE image/svg+xml font/woff2
+</IfModule>
+
+# --- 7. Cache navigateur --------------------------------------------------
+<IfModule mod_expires.c>
+  ExpiresActive On
+  # Les assets Next portent un hash dans leur nom : cache très long.
+  <IfModule mod_headers.c>
+    <FilesMatch "\.(js|css|woff2)$">
+      Header set Cache-Control "public, max-age=31536000, immutable"
+    </FilesMatch>
+  </IfModule>
+  ExpiresByType image/png    "access plus 6 months"
+  ExpiresByType image/jpeg   "access plus 6 months"
+  ExpiresByType image/webp   "access plus 6 months"
+  ExpiresByType image/avif   "access plus 6 months"
+  ExpiresByType image/svg+xml "access plus 6 months"
+  ExpiresByType video/mp4    "access plus 6 months"
+  ExpiresByType font/woff2   "access plus 1 year"
+  # Le HTML doit rester frais pour que les mises à jour soient visibles.
+  ExpiresByType text/html    "access plus 0 seconds"
+</IfModule>
+
+# --- 8. Types MIME --------------------------------------------------------
+<IfModule mod_mime.c>
+  AddType image/avif  .avif
+  AddType image/webp  .webp
+  AddType font/woff2  .woff2
+  AddType application/manifest+json .webmanifest
+</IfModule>
+
+# --- 9. UTF-8 par défaut --------------------------------------------------
+AddDefaultCharset UTF-8

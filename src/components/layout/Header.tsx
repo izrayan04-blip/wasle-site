@@ -32,6 +32,7 @@ export function Header() {
 
   return (
     <header
+      id="site-header"
       className={cn(
         "fixed inset-x-0 top-0 z-[80] transition-all duration-300",
         scrolled ? "glass-strong border-b border-titanium/70 py-3" : "border-b border-transparent py-5"
@@ -40,7 +41,7 @@ export function Header() {
       <div className="mx-auto flex max-w-container items-center justify-between px-4 sm:px-6 lg:px-8">
         <Logo />
 
-        <nav aria-label="Navigation principale" className="hidden items-center gap-8 lg:flex">
+        <nav aria-label="Navigation principale" className="hidden items-center gap-6 lg:flex xl:gap-8">
           {nav.map((item) => {
             const active = pathname === item.href;
             return (
@@ -49,7 +50,9 @@ export function Header() {
                 href={item.href}
                 className={cn(
                   "relative text-sm font-medium transition-colors",
-                  active ? "text-arctic-white" : "text-mist hover:text-arctic-white"
+                  active ? "text-arctic-white" : "text-mist hover:text-arctic-white",
+                  // Entre 1024 et 1280 px, le logo suffit pour revenir à l'accueil.
+                  item.href === "/" && "hidden xl:inline"
                 )}
               >
                 {item.label}

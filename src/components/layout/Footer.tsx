@@ -8,7 +8,7 @@ import { Container } from "@/components/ui/Container";
 export function Footer() {
   const year = new Date().getFullYear();
   return (
-    <footer className="relative overflow-hidden border-t border-titanium/70 bg-deep-navy">
+    <footer id="site-footer" className="relative overflow-hidden border-t border-titanium/70 bg-deep-navy">
       <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-neon-cyan/50 to-transparent" />
       <Container className="py-16">
         <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-4">

@@ -93,14 +93,18 @@ public/brand/          visuels WASLE (logo, bannière, charte, services)
 - **Couleurs & typo** : `tailwind.config.ts` + `src/app/globals.css`
 - **Coordonnées / légal** : rechercher `[À COMPLÉTER]` dans les pages `mentions-legales` et `politique-confidentialite`, et compléter `src/content/site.ts` (e-mail, réseaux sociaux)
 
-## Déploiement sur Vercel
+## Déploiement sur LWS
 
-1. Pousser le dossier `wasle-site` sur un dépôt Git (GitHub/GitLab/Bitbucket)
-2. Sur https://vercel.com → **New Project** → importer le dépôt
-3. Framework détecté automatiquement : **Next.js** (aucune config nécessaire)
-4. Ajouter les variables d'environnement (onglet _Settings → Environment Variables_)
-5. **Deploy** → le site est en ligne (ex. `wasle-studio.vercel.app`)
-6. Brancher le domaine définitif plus tard dans _Settings → Domains_
+Le site est exporté en **statique** (`output: "export"`) : aucun serveur Node
+n'est nécessaire, Apache suffit. Les formulaires sont traités par les scripts
+PHP de `public/api/`.
+
+```bash
+npm run build      # génère le dossier out/
+```
+
+Puis envoyer **le contenu** de `out/` à la racine FTP de wasle-studio.com.
+Procédure détaillée, réglages LWS et checklist : voir **[DEPLOIEMENT.md](DEPLOIEMENT.md)**.
 
 ## Accessibilité & performance
 

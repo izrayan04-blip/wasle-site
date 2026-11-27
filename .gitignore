@@ -9,3 +9,7 @@
 npm-debug.log*
 .vercel
 next-env.d.ts
+
+# Configuration serveur des formulaires (dépôt public) : voir _config.example.php
+public/api/_config.php
+public/api/_data/

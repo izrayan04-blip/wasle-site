@@ -1,0 +1,153 @@
+{
+  "generatedAt": "2026-11-26T21:53:46.189Z",
+  "captures": {
+    "barber-demo": {
+      "mobile": {
+        "src": "/showroom/barber-demo-mobile.webp?v=03c4adaece",
+        "width": 585,
+        "height": 1266
+      },
+      "capturedAt": "2026-11-26T21:50:24.189Z"
+    },
+    "fadedbylo": {
+      "mobile": {
+        "src": "/showroom/fadedbylo-mobile.webp?v=72599c99c3",
+        "width": 585,
+        "height": 1266
+      },
+      "capturedAt": "2026-11-26T21:50:21.583Z"
+    },
+    "crousty-house": {
+      "mobile": {
+        "src": "/showroom/crousty-house-mobile.webp?v=5e876bb619",
+        "width": 585,
+        "height": 1266
+      },
+      "capturedAt": "2026-11-26T21:50:36.562Z"
+    },
+    "gemvalue": {
+      "mobile": {
+        "src": "/showroom/gemvalue-mobile.webp?v=9da998d777",
+        "width": 585,
+        "height": 1266
+      },
+      "capturedAt": "2026-11-26T21:50:54.587Z"
+    },
+    "night-burger": {
+      "mobile": {
+        "src": "/showroom/night-burger-mobile.webp?v=c1a4fba1fe",
+        "width": 585,
+        "height": 1266
+      },
+      "capturedAt": "2026-11-26T21:50:53.374Z"
+    },
+    "fiducia-consulting": {
+      "desktop": {
+        "src": "/showroom/fiducia-consulting-desktop.webp?v=75648f70cc",
+        "width": 1080,
+        "height": 675
+      },
+      "full": {
+        "src": "/showroom/fiducia-consulting-full.webp?v=c40a382302",
+        "width": 864,
+        "height": 2880
+      },
+      "mobile": {
+        "src": "/showroom/fiducia-consulting-mobile.webp?v=2431b604cd",
+        "width": 195,
+        "height": 422
+      },
+      "capturedAt": "2026-11-26T21:51:21.690Z"
+    },
+    "reno-mix": {
+      "desktop": {
+        "src": "/showroom/reno-mix-desktop.webp?v=fca7c258aa",
+        "width": 1080,
+        "height": 675
+      },
+      "full": {
+        "src": "/showroom/reno-mix-full.webp?v=4a80afe074",
+        "width": 864,
+        "height": 2880
+      },
+      "mobile": {
+        "src": "/showroom/reno-mix-mobile.webp?v=41e9673d9d",
+        "width": 195,
+        "height": 422
+      },
+      "capturedAt": "2026-11-26T21:53:45.788Z"
+    },
+    "4less": {
+      "desktop": {
+        "src": "/showroom/4less-desktop.webp?v=298383ae11",
+        "width": 1080,
+        "height": 675
+      },
+      "full": {
+        "src": "/showroom/4less-full.webp?v=5383033d6e",
+        "width": 864,
+        "height": 2880
+      },
+      "mobile": {
+        "src": "/showroom/4less-mobile.webp?v=9e9e252f5d",
+        "width": 195,
+        "height": 422
+      },
+      "capturedAt": "2026-11-26T21:52:26.718Z"
+    },
+    "helmoto": {
+      "desktop": {
+        "src": "/showroom/helmoto-desktop.webp?v=beeefe5224",
+        "width": 1080,
+        "height": 675
+      },
+      "full": {
+        "src": "/showroom/helmoto-full.webp?v=79a02028ae",
+        "width": 864,
+        "height": 2880
+      },
+      "mobile": {
+        "src": "/showroom/helmoto-mobile.webp?v=6c4fe7ecb0",
+        "width": 195,
+        "height": 422
+      },
+      "capturedAt": "2026-11-26T21:52:46.021Z"
+    },
+    "minecraft-warfare": {
+      "desktop": {
+        "src": "/showroom/minecraft-warfare-desktop.webp?v=f14275d78e",
+        "width": 1080,
+        "height": 675
+      },
+      "full": {
+        "src": "/showroom/minecraft-warfare-full.webp?v=6f8aed42da",
+        "width": 864,
+        "height": 2880
+      },
+      "mobile": {
+        "src": "/showroom/minecraft-warfare-mobile.webp?v=342598b190",
+        "width": 195,
+        "height": 422
+      },
+      "capturedAt": "2026-11-26T21:52:59.567Z"
+    },
+    "maison-villette": {
+      "desktop": {
+        "src": "/showroom/maison-villette-desktop.webp?v=5b38d086ef",
+        "width": 1080,
+        "height": 675
+      },
+      "full": {
+        "src": "/showroom/maison-villette-full.webp?v=f9f6334da5",
+        "width": 864,
+        "height": 2880
+      },
+      "mobile": {
+        "src": "/showroom/maison-villette-mobile.webp?v=19e416e6f1",
+        "width": 195,
+        "height": 422
+      },
+      "capturedAt": "2026-11-26T21:52:57.877Z"
+    }
+  }
+}

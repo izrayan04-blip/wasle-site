@@ -27,15 +27,22 @@ export default function MentionsLegalesPage() {
       <Container className="pb-24">
         <div className="mx-auto max-w-3xl">
           <Block title="Éditeur du site">
-            <p>Le site {site.name} ({site.descriptor}) est édité par {TODO} (raison sociale / statut juridique).</p>
-            <p>Adresse : {TODO} — SIRET : {TODO} — Capital social : {TODO}.</p>
+            <p>Le site {site.name} ({site.descriptor}) est édité par {TODO} (nom et prénom de l&apos;éditeur).</p>
+            <p>Adresse : {TODO} (adresse postale de l&apos;éditeur).</p>
             <p>E-mail de contact : {site.email}</p>
+            <p className="text-sm">
+              Le projet {site.name} n&apos;est pas encore constitué en société. Ces mentions seront complétées
+              (raison sociale, forme juridique, SIRET, capital social, numéro de TVA) dès l&apos;immatriculation.
+            </p>
           </Block>
           <Block title="Responsable de la publication">
-            <p>{TODO} (nom du responsable de publication).</p>
+            <p>{TODO} (nom du responsable de la publication).</p>
           </Block>
           <Block title="Hébergement">
-            <p>Le site est hébergé par Vercel Inc., 340 S Lemon Ave #4133, Walnut, CA 91789, États-Unis — vercel.com.</p>
+            <p>
+              Le site est hébergé par LWS — Ligne Web Services, 10 rue de Penthièvre, 75008 Paris, France.
+              Téléphone : 01 77 62 30 03 — <a href="https://www.lws.fr" className="text-neon-cyan underline underline-offset-2" rel="noopener noreferrer" target="_blank">lws.fr</a>.
+            </p>
           </Block>
           <Block title="Propriété intellectuelle">
             <p>

@@ -11,7 +11,7 @@ import { RecruitmentForm } from "@/components/recruitment/RecruitmentForm";
 import { HybridApplyButton } from "@/components/recruitment/HybridApplyButton";
 
 export const metadata = pageMeta({
-  title: "Recrutement — Rejoindre le réseau WASLE",
+  title: "Recrutement — Rejoindre le réseau",
   description:
     "Découvrez les profils Stratège, Créatif, Maker et Connecteur, puis présentez vos compétences pour rejoindre le réseau de talents digitaux de WASLE.",
   path: "/recrutement",

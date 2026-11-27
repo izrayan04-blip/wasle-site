@@ -11,7 +11,9 @@ export function pageMeta({ title, description, path = "" }: PageMetaInput): Meta
   const url = `${site.url}${path}`;
   const fullTitle = path === "" ? `${site.name} — ${site.descriptor}` : `${title} · ${site.name}`;
   return {
-    title: fullTitle,
+    // `absolute` court-circuite le template "%s · WASLE" du layout racine,
+    // qui produirait sinon "Contact · WASLE · WASLE".
+    title: { absolute: fullTitle },
     description,
     alternates: { canonical: url },
     openGraph: {

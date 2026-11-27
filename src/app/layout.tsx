@@ -54,9 +54,19 @@ export const viewport: Viewport = {
   initialScale: 1,
 };
 
+/**
+ * Décide, avant le premier affichage, si l'intro d'accueil doit jouer :
+ * arrivée sur l'accueil, première fois de la session, mouvement non réduit,
+ * pas un robot. Sans JavaScript, l'intro n'apparaît jamais.
+ */
+const introScript = `try{if(location.pathname==="/"&&!sessionStorage.getItem("wasle-intro")&&!matchMedia("(prefers-reduced-motion: reduce)").matches&&!/bot|crawl|spider|lighthouse/i.test(navigator.userAgent)){document.documentElement.setAttribute("data-intro","play")}}catch(e){}`;
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="fr" className={`${orbitron.variable} ${raleway.variable}`}>
+    <html lang="fr" className={`${orbitron.variable} ${raleway.variable}`} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: introScript }} />
+      </head>
       <body className="font-sans antialiased">
         <SkipToContent />
         <ScrollProgress />

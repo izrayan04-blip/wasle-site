@@ -357,3 +357,216 @@ body {
     scroll-behavior: auto;
   }
 }
+
+/* ==========================================================================
+   Intro d'accueil — « De l'idée à l'impact » (IntroOverlay + IntroController)
+   Visible uniquement quand <html data-intro="play"> (script de layout.tsx).
+   Durée totale ≈ 3,6 s : idée (0–0,6) · connexion (0,6–1,9) · construction
+   (1,7–2,8) · impact (2,85–3,65).
+   ========================================================================== */
+.wasle-intro { display: none; }
+html[data-intro="play"] .wasle-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  cursor: pointer;
+  background: radial-gradient(ellipse at 50% 45%, #0f1624 0%, #0a0e14 55%, #06080c 100%);
+  animation: wi-out 0.5s cubic-bezier(0.4, 0, 0.2, 1) 3.15s forwards;
+}
+html[data-intro="play"] .wasle-intro.is-skipping { animation: wi-out 0.32s ease forwards; }
+@keyframes wi-out { to { opacity: 0; visibility: hidden; } }
+
+.wasle-intro__grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(80, 86, 95, 0.14) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(80, 86, 95, 0.14) 1px, transparent 1px);
+  background-size: 56px 56px;
+  -webkit-mask-image: radial-gradient(circle at 50% 45%, #000 0%, transparent 62%);
+  mask-image: radial-gradient(circle at 50% 45%, #000 0%, transparent 62%);
+  opacity: 0;
+  animation: wi-fade 1s ease 0.1s forwards;
+}
+.wasle-intro__flash {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 40%, rgba(0, 229, 255, 0.26), transparent 55%);
+  opacity: 0;
+  animation: wi-flash 0.8s ease-out 2.85s forwards;
+}
+@keyframes wi-fade { to { opacity: 1; } }
+@keyframes wi-flash { 25% { opacity: 1; } 100% { opacity: 0; } }
+
+.wasle-intro__stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  animation: wi-zoom 0.6s cubic-bezier(0.55, 0, 0.75, 0.2) 3s forwards;
+}
+@keyframes wi-zoom { to { transform: scale(1.35); opacity: 0; filter: blur(6px); } }
+
+.wasle-intro__mark-wrap { position: relative; }
+.wasle-intro__mark { display: block; width: clamp(128px, 30vw, 188px); height: auto; overflow: visible; }
+
+/* 1. L'idée */
+.wi-spark {
+  transform-box: fill-box;
+  transform-origin: center;
+  opacity: 0;
+  animation: wi-spark 1s ease-out 0.05s forwards;
+}
+@keyframes wi-spark {
+  0% { opacity: 0; transform: scale(0); }
+  30% { opacity: 1; transform: scale(1); }
+  55% { opacity: 1; transform: scale(1.6); }
+  100% { opacity: 0; transform: scale(0.2); }
+}
+
+/* 2. La connexion */
+.wi-node {
+  transform-box: fill-box;
+  transform-origin: center;
+  opacity: 0;
+  animation: wi-node 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+  animation-delay: calc(0.6s + var(--i) * 55ms);
+}
+@keyframes wi-node {
+  from { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(0.3); }
+  40% { opacity: 1; }
+  to { opacity: 1; transform: translate(0, 0) scale(1); }
+}
+.wi-stroke {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: wi-draw 0.7s cubic-bezier(0.65, 0, 0.35, 1) 1.05s forwards;
+}
+.wi-stroke--1 { animation-duration: 0.55s; animation-delay: 1.35s; }
+@keyframes wi-draw { to { stroke-dashoffset: 0; } }
+
+/* 3. La construction */
+.wasle-intro__word {
+  margin-top: 1.5rem;
+  display: flex;
+  align-items: center;
+  font-family: var(--font-orbitron), sans-serif;
+  font-weight: 700;
+  font-size: clamp(1.9rem, 7vw, 3rem);
+  letter-spacing: 0.14em;
+  color: var(--color-arctic-white);
+}
+.wi-letter {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(0.35em);
+  filter: blur(6px);
+  animation: wi-letter 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+  animation-delay: calc(1.7s + var(--i) * 70ms);
+}
+@keyframes wi-letter { to { opacity: 1; transform: none; filter: blur(0); } }
+.wi-bars { display: inline-flex; flex-direction: column; gap: 0.12em; margin-left: 0.04em; }
+.wi-bars i {
+  display: block;
+  width: 0.62em;
+  height: 0.1em;
+  background: var(--color-arctic-white);
+  transform: scaleX(0);
+  transform-origin: left;
+  animation: wi-bar 0.38s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+.wi-bars i:nth-child(1) { animation-delay: 2.08s; }
+.wi-bars i:nth-child(2) { animation-delay: 2.2s; }
+.wi-bars i:nth-child(3) {
+  background: var(--color-neon-cyan);
+  box-shadow: 0 0 14px rgba(0, 229, 255, 0.75);
+  animation-delay: 2.32s;
+}
+@keyframes wi-bar { to { transform: scaleX(1); } }
+.wasle-intro__slogan {
+  margin-top: 1.1rem;
+  font-size: clamp(0.85rem, 2.4vw, 1rem);
+  letter-spacing: 0.08em;
+  color: var(--color-mist, #aeb7c4);
+  opacity: 0;
+  animation: wi-rise 0.6s ease 2.45s forwards;
+}
+@keyframes wi-rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+/* 4. L'impact */
+.wasle-intro__ring {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 120px;
+  height: 120px;
+  margin: -60px 0 0 -60px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(0, 229, 255, 0.85);
+  box-shadow: 0 0 24px rgba(0, 229, 255, 0.5), inset 0 0 24px rgba(0, 229, 255, 0.3);
+  opacity: 0;
+  pointer-events: none;
+  animation: wi-ring 0.85s cubic-bezier(0.2, 0.7, 0.2, 1) 2.85s forwards;
+}
+@keyframes wi-ring { 0% { opacity: 0.95; transform: scale(0.3); } 100% { opacity: 0; transform: scale(16); } }
+
+.wasle-intro__skip {
+  position: absolute;
+  right: 1rem;
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  z-index: 2;
+  min-height: 44px;
+  padding: 0 1.15rem;
+  border: 1px solid rgba(80, 86, 95, 0.9);
+  border-radius: 999px;
+  background: rgba(10, 14, 20, 0.6);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  color: #aeb7c4;
+  font-size: 0.85rem;
+  cursor: pointer;
+  opacity: 0;
+  transition: color 0.2s ease, border-color 0.2s ease;
+  animation: wi-fade 0.4s ease 0.5s forwards;
+}
+.wasle-intro__skip:hover,
+.wasle-intro__skip:focus-visible { color: var(--color-arctic-white); border-color: rgba(0, 229, 255, 0.7); }
+
+/* ==========================================================================
+   Réalisations — poste de contrôle (ShowroomHero) et visionneuse (LiveViewer)
+   ========================================================================== */
+.showroom-stage { --px: 0; --py: 0; }
+.showroom-depth {
+  transform: translate3d(calc(var(--px) * var(--depth, 0px) * -1), calc(var(--py) * var(--depth, 0px) * -1), 0);
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.showroom-node {
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--color-neon-cyan);
+  box-shadow: 0 0 12px rgba(0, 229, 255, 0.8);
+  transform: translate(-50%, -50%);
+}
+.showroom-scan {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 35%;
+  pointer-events: none;
+  background: linear-gradient(to bottom, transparent, rgba(0, 229, 255, 0.18) 50%, transparent);
+  transform: translateY(-120%);
+  animation: method-scan 2.4s ease-in-out 0.9s 1 both;
+}
+.viewer-in { animation: viewer-in 0.32s cubic-bezier(0.22, 1, 0.36, 1) both; }
+@keyframes viewer-in { from { opacity: 0; transform: scale(0.985); } to { opacity: 1; transform: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .wasle-intro { display: none !important; }
+  .showroom-depth { transform: none !important; }
+  .showroom-scan { display: none; }
+}

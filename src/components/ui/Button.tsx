@@ -22,6 +22,11 @@ const sizes: Record<Size, string> = {
   lg: "px-8 py-4 text-base",
 };
 
+/** Classes d'un bouton WASLE, pour les liens qui ne passent pas par <Button> (ex. lien externe). */
+export function buttonClass(variant: Variant = "primary", size: Size = "md", className?: string): string {
+  return cn(base, variants[variant], sizes[size], className);
+}
+
 type Props = {
   children: ReactNode;
   href?: string;
@@ -43,7 +48,7 @@ export function Button({
   disabled,
   onClick,
 }: Props) {
-  const classes = cn(base, variants[variant], sizes[size], className);
+  const classes = buttonClass(variant, size, className);
   if (href) {
     return (
       <Link href={href} className={classes}>

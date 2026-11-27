@@ -1,16 +1,18 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { CheckCircle2, Send, Loader2, AlertCircle } from "lucide-react";
 import { recruitmentSchema, type RecruitmentValues } from "@/lib/validation";
 import { FieldWrap, inputBase } from "@/components/ui/Field";
 import { Button } from "@/components/ui/Button";
+import { submitForm } from "@/lib/submit";
+import { site } from "@/content/site";
 
-const FORMSPREE_ID = process.env.NEXT_PUBLIC_FORMSPREE_RECRUITMENT_ID;
+const ENDPOINT = process.env.NEXT_PUBLIC_RECRUITMENT_ENDPOINT ?? "/api/recrutement.php";
 
-type Status = "idle" | "submitting" | "success" | "error" | "unconfigured";
+type Status = "idle" | "submitting" | "success" | "error";
 
 const PROFILE_LABELS: Record<string, string> = {
   strategist: "Stratège", creative: "Créatif", maker: "Maker", connector: "Connecteur", hybrid: "Profil hybride",
@@ -18,6 +20,8 @@ const PROFILE_LABELS: Record<string, string> = {
 
 export function RecruitmentForm() {
   const [status, setStatus] = useState<Status>("idle");
+  const [error, setError] = useState<string | null>(null);
+  const mountedAt = useRef(Date.now());
   const { register, handleSubmit, setValue, formState: { errors } } = useForm<RecruitmentValues>({
     resolver: zodResolver(recruitmentSchema),
   });
@@ -34,16 +38,13 @@ export function RecruitmentForm() {
   }, [setValue]);
 
   const onSubmit = async (values: RecruitmentValues) => {
-    if (!FORMSPREE_ID) { setStatus("unconfigured"); return; }
     setStatus("submitting");
-    try {
-      const res = await fetch(`https://formspree.io/f/${FORMSPREE_ID}`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify(values),
-      });
-      setStatus(res.ok ? "success" : "error");
-    } catch {
+    setError(null);
+    const result = await submitForm(ENDPOINT, values, mountedAt.current);
+    if (result.ok) {
+      setStatus("success");
+    } else {
+      setError(result.message);
       setStatus("error");
     }
   };
@@ -108,11 +109,16 @@ export function RecruitmentForm() {
       </label>
       {errors.consent && <p className="mt-2 text-sm text-mission-amber">{errors.consent.message}</p>}
 
-      {status === "error" && (
-        <p className="mt-4 flex items-center gap-2 text-sm text-mission-amber"><AlertCircle className="h-4 w-4" /> La candidature n&apos;a pas pu être envoyée. Vérifiez les informations ou réessayez dans quelques instants.</p>
-      )}
-      {status === "unconfigured" && (
-        <p className="mt-4 flex items-center gap-2 text-sm text-mission-amber"><AlertCircle className="h-4 w-4" /> Envoi non configuré : ajoutez <code>NEXT_PUBLIC_FORMSPREE_RECRUITMENT_ID</code> dans <code>.env.local</code> pour activer la réception des candidatures.</p>
+      {status === "error" && error && (
+        <p className="mt-4 flex items-start gap-2 text-sm text-mission-amber">
+          <AlertCircle className="mt-0.5 h-4 w-4 flex-none" />
+          <span>
+            {error}{" "}
+            <a href={`mailto:${site.email}`} className="underline underline-offset-2">
+              {site.email}
+            </a>
+          </span>
+        </p>
       )}
 
       <div className="mt-8">
