@@ -4,7 +4,6 @@ import { site } from "@/content/site";
 export default function sitemap(): MetadataRoute.Sitemap {
   const routes = [
     "",
-    "/services",
     "/realisations",
     "/store",
     "/le-studio",
@@ -20,6 +19,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     url: `${site.url}${path}`,
     lastModified: now,
     changeFrequency: path === "" || live.includes(path) ? "monthly" : "yearly",
-    priority: path === "" ? 1 : ["/contact", "/services", "/realisations"].includes(path) ? 0.8 : 0.5,
+    priority: path === "" ? 1 : ["/contact", "/realisations"].includes(path) ? 0.8 : 0.5,
   }));
 }

@@ -570,3 +570,16 @@ html[data-intro="play"] .wasle-intro.is-skipping { animation: wi-out 0.32s ease 
   .showroom-depth { transform: none !important; }
   .showroom-scan { display: none; }
 }
+
+/* --- Accueil ------------------------------------------------------------ */
+/* Apparition du texte du hero en CSS : visible avant le chargement du JavaScript. */
+.hero-rise { animation: hero-rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) both; }
+@keyframes hero-rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+
+/* Bandeau « Déjà en ligne » : barre de défilement masquée (le glisser reste possible). */
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-rise { animation: none; }
+}

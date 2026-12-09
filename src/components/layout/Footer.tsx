@@ -37,7 +37,7 @@ export function Footer() {
             <ul className="mt-5 space-y-3">
               {services.map((s) => (
                 <li key={s.id}>
-                  <Link href={`/services#${s.id}`} className="text-sm text-mist transition-colors hover:text-arctic-white">
+                  <Link href={`/#${s.id}`} className="text-sm text-mist transition-colors hover:text-arctic-white">
                     {s.id === "creation-de-contenu" ? "Création de contenu" : "Sites vitrines & landing pages"}
                   </Link>
                 </li>

@@ -13,7 +13,6 @@ export const primaryCta = { label: "Parlons de votre projet", href: "/contact" }
 
 export const nav = [
   { label: "Accueil", href: "/" },
-  { label: "Services", href: "/services" },
   { label: "Réalisations", href: "/realisations" },
   { label: "Store", href: "/store" },
   { label: "Le studio", href: "/le-studio" },

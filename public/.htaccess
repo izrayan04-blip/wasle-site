@@ -16,6 +16,11 @@ RewriteCond %{HTTP:X-Forwarded-Proto} =http [OR]
 RewriteCond %{HTTP_HOST} ^www\. [NC]
 RewriteRule ^ https://wasle-studio.com%{REQUEST_URI} [R=301,L]
 
+# --- 1 bis. Pages supprimées ------------------------------------------------
+# L'envoi FTP ne supprime rien sur le serveur : on redirige les anciennes URL
+# (page, version .html et données .txt de Next) vers l'accueil.
+RewriteRule ^services(\.html|\.txt)?/?$ / [R=301,L]
+
 # --- 2. URLs propres ------------------------------------------------------
 # /index.html -> /
 RewriteRule ^index\.html$ / [R=301,L]
