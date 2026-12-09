@@ -309,6 +309,8 @@ export const showroom: ShowroomItem[] = [
         status: "Réalisation client",
         embeddable: true,
         view: "desktop",
+        // L'intro de 4Less ne se joue pas en mouvement réduit : la capture montre la boutique.
+        capture: { reducedMotion: true },
       },
     ],
   },
