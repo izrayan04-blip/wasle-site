@@ -14,8 +14,7 @@ export const primaryCta = { label: "Parlons de votre projet", href: "/contact" }
 export const nav = [
   { label: "Accueil", href: "/" },
   { label: "Réalisations", href: "/realisations" },
-  { label: "Store", href: "/store" },
-  { label: "Le studio", href: "/le-studio" },
+  // Store et Le studio sont mis de côté (src/app/_de-cote) : non affichés pour l'instant.
   { label: "Recrutement", href: "/recrutement" },
   { label: "Contact", href: "/contact" },
 ] as const;

@@ -8,7 +8,10 @@ import { hostOf } from "@/content/showroom";
 import { storeItems } from "@/content/store";
 import { getCaptures } from "@/lib/captures";
 
-/** Bandeau Wasle Store : le premier projet du Store, avec son site en capture. */
+/**
+ * Bandeau Wasle Store : le premier projet du Store, avec son site en capture.
+ * Mis de côté le 2026-12-12 (non affiché) : voir src/app/_de-cote/README.md.
+ */
 export function HomeStore() {
   const item = storeItems[0];
   if (!item) return null;

@@ -77,7 +77,7 @@ export function ContactForm({
             <option value="contenu">Création de contenu</option>
             <option value="site">Site vitrine</option>
             <option value="landing">Landing page</option>
-            <option value="solution">Une démo ou un projet du Store</option>
+            <option value="solution">Une de nos réalisations</option>
             <option value="plusieurs">Plusieurs services</option>
           </select>
         </FieldWrap>

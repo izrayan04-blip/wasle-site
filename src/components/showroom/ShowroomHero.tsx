@@ -70,7 +70,7 @@ export function ShowroomHero({ chips }: { chips: Chip[] }) {
               Nos réalisations, à tester <span className="text-gradient-blue">en direct</span>.
             </h1>
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-mist">
-              Applications, sites vitrines et boutiques en ligne conçus par WASLE. Chaque démo est la version en
+              Boutiques en ligne, applications et sites vitrines conçus par WASLE. Chaque démo est la version en
               ligne : vous voyez toujours la dernière mise à jour.
             </p>
             <nav aria-label="Catégories de réalisations" className="mt-8 flex flex-wrap gap-2.5">

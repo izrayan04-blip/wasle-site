@@ -13,19 +13,18 @@ import { cn } from "@/lib/utils";
 
 type Card = { id: string; phone: boolean; file: CaptureFile; host: string; title: string; sub: string; status: string };
 
-/** Ordre d'affichage : téléphones et écrans d'ordinateur en alternance. */
+/** Ordre d'affichage, comme la page Réalisations : e-commerce, applications, puis sites vitrines. */
 const ORDER = [
-  "fadedbylo",
-  "reno-mix",
-  "crousty-house",
-  "maison-villette",
-  "gemvalue",
   "helmoto",
-  "night-burger",
-  "fiducia-consulting",
-  "barber-demo",
   "4less",
+  "fadedbylo",
+  "crousty-house",
+  "night-burger",
+  "gemvalue",
   "no-waiter",
+  "reno-mix",
+  "maison-villette",
+  "fiducia-consulting",
 ];
 
 function rank(id: string) {

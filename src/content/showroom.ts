@@ -61,7 +61,14 @@ export type ShowroomItem = {
   inDevelopment?: boolean;
 };
 
+/** Ordre d'affichage sur la page Réalisations : e-commerce, applications, puis sites vitrines. */
 export const showroomCategories: { id: ShowroomCategoryId; label: string; title: string; intro: string }[] = [
+  {
+    id: "e-commerce",
+    label: "E-commerce",
+    title: "Des boutiques en ligne pensées pour vendre.",
+    intro: "Catalogue, fiches produits et parcours d'achat.",
+  },
   {
     id: "applications",
     label: "Applications",
@@ -73,12 +80,6 @@ export const showroomCategories: { id: ShowroomCategoryId; label: string; title:
     label: "Sites vitrines",
     title: "Des sites vitrines clairs et crédibles.",
     intro: "Survolez un site pour le parcourir, ou ouvrez-le en direct.",
-  },
-  {
-    id: "e-commerce",
-    label: "E-commerce",
-    title: "Des boutiques en ligne pensées pour vendre.",
-    intro: "Catalogue, fiches produits et parcours d'achat.",
   },
 ];
 
@@ -106,14 +107,6 @@ export const showroom: ShowroomItem[] = [
         view: "mobile",
         // Intro animée du site : on la saute pour une capture nette.
         capture: { reducedMotion: true },
-      },
-      {
-        id: "barber-demo",
-        label: "Démo + espace gérant",
-        url: "https://web-rho-inky-23.vercel.app",
-        status: "Démonstration",
-        embeddable: true,
-        view: "mobile",
       },
     ],
   },
@@ -223,11 +216,12 @@ export const showroom: ShowroomItem[] = [
       {
         id: "reno-mix",
         label: "Site",
-        url: "https://reno-mix.vercel.app",
+        // « ?intro=0 » : le site s'ouvre sans son intro animée (10 à 15 s), dans la démo
+        // comme pour les captures. Option prévue par le site (assets/js/boot.js).
+        url: "https://reno-mix.vercel.app/?intro=0",
         status: "Réalisation client",
         embeddable: true,
         view: "desktop",
-        // Intro animée du site : on la saute pour capturer la page d'accueil.
         capture: { reducedMotion: true },
       },
     ],

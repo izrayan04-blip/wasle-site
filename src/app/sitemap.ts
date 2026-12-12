@@ -5,16 +5,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const routes = [
     "",
     "/realisations",
-    "/store",
-    "/le-studio",
     "/recrutement",
     "/contact",
     "/mentions-legales",
     "/politique-confidentialite",
   ];
   const now = new Date();
-  // Réalisations et Store évoluent avec les démos : rafraîchies plus souvent.
-  const live = ["/realisations", "/store"];
+  // Les réalisations évoluent avec les démos : rafraîchies plus souvent.
+  const live = ["/realisations"];
   return routes.map((path) => ({
     url: `${site.url}${path}`,
     lastModified: now,

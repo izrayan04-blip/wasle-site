@@ -21,6 +21,9 @@ RewriteRule ^ https://wasle-studio.com%{REQUEST_URI} [R=301,L]
 # (page, version .html et données .txt de Next) vers l'accueil.
 RewriteRule ^services(\.html|\.txt)?/?$ / [R=301,L]
 
+# Pages mises de côté (src/app/_de-cote) : redirection temporaire, elles reviendront.
+RewriteRule ^(store|le-studio)(\.html|\.txt)?/?$ / [R=302,L]
+
 # --- 2. URLs propres ------------------------------------------------------
 # /index.html -> /
 RewriteRule ^index\.html$ / [R=301,L]
